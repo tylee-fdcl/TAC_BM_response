@@ -1,0 +1,659 @@
+
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\newcommand{\paper}{\emph{Geometric Interpretation of Brownian Motion on Riemannian Manifolds}}
+\newcommand{\adopt}{\textcolor{green!45!black}{Adopt}}
+\newcommand{\partialadopt}{\textcolor{orange!70!black}{Partially adopt}}
+\newcommand{\defer}{\textcolor{red!65!black}{Defer or reject}}
+\newcommand{\caution}{\textcolor{blue!65!black}{Adopt with caution}}
+
+\title{Checklist of Greg's Comments and Recommended Responses\\
+for the TAC Brownian Motion Manuscript}
+\author{Prepared for internal revision planning}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Context}
+
+This note summarizes comments from Greg on the TAC manuscript
+\paper.
+The paper has already received a favorable TAC decision: it is acceptable for
+publication subject to minor revision.  Therefore, the goal of the revision
+should be conservative.  We should address comments that improve clarity,
+correctness, and reviewer response, but avoid a large-scale rewrite that could
+create new inconsistencies, exceed the page limit, or make the paper look like
+a substantially different submission.
+
+In particular, the revision should prioritize:
+\begin{enumerate}[label=(\roman*)]
+    \item clarifying the novelty relative to existing Brownian motion literature;
+    \item tempering claims where needed;
+    \item explaining relevance to stochastic control and estimation;
+    \item simplifying notation only where it can be done locally and safely;
+    \item correcting mathematical ambiguity in the manifold and Lie-group SDE notation.
+\end{enumerate}
+
+The recommendations below use four labels:
+\begin{itemize}
+    \item \adopt: implement directly;
+    \item \partialadopt: implement in a limited way;
+    \item \caution: implement only if it does not trigger a major rewrite;
+    \item \defer: do not implement for this TAC revision, or mention only briefly.
+\end{itemize}
+
+\section*{Executive Recommendation}
+
+My overall recommendation is to make the revision \emph{clarity-driven} rather
+than \emph{architecture-driven}.  Greg's comments are mostly well-founded, but
+some of them would lead to a deeper restructuring of the paper.  Since the paper
+is already accepted with minor revision requested, the safest approach is:
+
+\begin{enumerate}
+    \item Correct local mathematical ambiguities, especially around manifold-valued
+    SDEs and Lie-group notation.
+    \item Add concise explanatory text where the paper currently assumes too much
+    background.
+    \item Simplify notation only where it does not require rederiving or renumbering
+    large parts of the manuscript.
+    \item Avoid introducing a full Maurer--Cartan formalism unless the current
+    Lie-group section claims full generality beyond matrix Lie groups.
+    \item Do not substantially reorder the whole preliminaries section unless the
+    existing version is genuinely confusing or incorrect.
+\end{enumerate}
+
+\section*{Consolidated Comments and Recommended Actions}
+
+\subsection*{1. Clarify whether the Lie-group formulation is for matrix Lie groups or arbitrary Lie groups}
+
+\paragraph{Greg's comment.}
+The notation \(g^{-1}dg\) and especially expressions of the form
+\(g\hat e_i\) are natural for matrix Lie groups.  If the paper is meant to
+cover arbitrary Lie groups, then the correct intrinsic object is the
+Maurer--Cartan form and left translation.  Otherwise, the paper should explicitly
+state that the Lie-group construction is restricted to matrix Lie groups.
+
+\paragraph{Recommendation: \adopt.}
+This is a substantive correctness issue, and it should be addressed.  However,
+because the paper is already accepted with minor revision, I recommend the
+least disruptive fix: explicitly state that the Lie-group section is formulated
+for matrix Lie groups, which covers the intended engineering examples such as
+\(SO(3)\), \(SE(3)\), and related matrix groups.
+
+\paragraph{Suggested response.}
+We will clarify that the Lie-group formulation is stated for matrix Lie groups.
+This avoids overclaiming and makes the notation \(g\hat e_i\) mathematically
+unambiguous.  We may add a short remark that a fully intrinsic version can be
+written using the Maurer--Cartan form, but we will not expand this into a new
+subsection unless necessary.
+
+\paragraph{Manuscript action.}
+Add a sentence near the beginning of the Lie-group subsection:
+\begin{quote}
+In this subsection, we restrict attention to matrix Lie groups, which include
+the Lie groups most commonly used in mechanics, robotics, and estimation.  This
+allows Lie-algebra elements to be represented as matrices and permits the
+standard notation \(g^{-1}dg\) and \(g\xi\).
+\end{quote}
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{2. Introduce Maurer--Cartan forms if retaining full Lie-group generality}
+
+\paragraph{Greg's comment.}
+For a general Lie group, \(g^{-1}dg\) should be interpreted as the left
+Maurer--Cartan form
+\[
+    \omega_G(v_g) = (L_{g^{-1}})_* v_g \in \mathfrak g.
+\]
+The reconstruction equation is
+\[
+    dg = (L_g)_*\xi,
+\]
+which reduces to \(dg=g\xi\) for matrix Lie groups.
+
+\paragraph{Recommendation: \partialadopt.}
+The mathematical point is correct, but adding a full Maurer--Cartan formulation
+may be too much for a minor revision.  The best compromise is to add a brief
+remark or footnote acknowledging the intrinsic interpretation, while keeping the
+main text restricted to matrix Lie groups.
+
+\paragraph{Suggested response.}
+We agree that the fully intrinsic formulation uses the Maurer--Cartan form.
+For the present TAC revision, we will avoid expanding the scope of the paper and
+will instead restrict the displayed Lie-group SDEs to matrix Lie groups.  We
+will add a short remark explaining how \(g^{-1}dg\) should be interpreted
+intrinsically.
+
+\paragraph{Manuscript action.}
+Possible footnote:
+\begin{quote}
+For a general Lie group, the expression \(g^{-1}dg\) should be replaced by the
+left Maurer--Cartan form \(\omega_G(dg)\).  The matrix notation used here is
+therefore a concrete realization of the intrinsic left-trivialized velocity.
+\end{quote}
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{3. Reduce excessive notation and long chains of equalities}
+
+\paragraph{Greg's comment.}
+The paper may contain too much notation and too many multiple equalities.  This
+can hide the main novel contribution.
+
+\paragraph{Recommendation: \adopt, but locally.}
+This is a good editorial recommendation.  However, a global notation overhaul
+can be risky at this stage.  We should reduce notation where it clearly improves
+readability, especially in the introduction and preliminaries, but avoid
+renaming every object across the paper unless there is a correctness issue.
+
+\paragraph{Suggested response.}
+We will simplify notation in the main exposition and remove symbols that are
+introduced but not reused.  We will avoid a full notation redesign because the
+paper is already accepted with minor revision and a global rewrite may introduce
+new errors.
+
+\paragraph{Manuscript action.}
+Search for symbols introduced only once or twice, especially
+\(\partial_i\), \(e_i^{\mathcal g}\), \(d_I\), and \(d_S\), and remove or
+replace them where possible.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{4. Remove filtration and martingale terminology unless it is used}
+
+\paragraph{Greg's comment.}
+Filtrations and martingales are mentioned without being formally developed and
+do not appear to be needed for the main results.
+
+\paragraph{Recommendation: \adopt.}
+This is a low-risk and useful change.  Since the target audience is TAC and the
+paper focuses on geometric interpretation, this technical probability language
+should be removed unless it is essential.
+
+\paragraph{Suggested response.}
+We will remove the filtration and martingale terminology from the main text
+unless it is required for a specific definition.
+
+\paragraph{Manuscript action.}
+Replace probability-heavy definitions by generator- or test-function-based
+statements.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{5. Define manifold-valued SDEs through test functions}
+
+\paragraph{Greg's comment.}
+For an abstract manifold, the expression \(dx_t\) is shorthand.  A rigorous way
+to define the SDE is through its action on smooth test functions \(f\in
+C^\infty(M)\).
+
+\paragraph{Recommendation: \adopt.}
+This is one of the most important comments.  It improves rigor while also
+addressing the earlier concern that \(dx_t\) is not intrinsically defined for an
+abstract manifold.
+
+\paragraph{Suggested response.}
+We will introduce the manifold SDE through its action on smooth test functions
+and then state that the displayed differential equation is standard shorthand.
+
+\paragraph{Manuscript action.}
+Add a paragraph such as:
+\begin{quote}
+For a manifold-valued process, the displayed SDE is understood through its
+action on smooth test functions.  Namely, for each \(f\in C^\infty(M)\), the
+process \(f(X_t)\) satisfies the corresponding real-valued stochastic
+differential equation, and the generator \(\mathcal A\) is defined by
+\(\mathcal A f\).
+\end{quote}
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{6. Introduce smooth manifolds before Riemannian manifolds}
+
+\paragraph{Greg's comment.}
+It may be clearer to introduce manifolds, smooth functions, and vector fields
+first, and only then introduce the Riemannian metric.
+
+\paragraph{Recommendation: \partialadopt.}
+Conceptually this is correct, but a large reordering may be unnecessary for a
+minor revision.  I recommend adding a short transitional paragraph rather than
+restructuring the entire paper.
+
+\paragraph{Suggested response.}
+We will clarify the order of concepts by briefly introducing smooth manifolds
+and vector fields before invoking the Riemannian metric.  We will avoid a major
+reorganization unless it is needed for local clarity.
+
+\paragraph{Manuscript action.}
+At the start of the preliminaries, insert a compact paragraph defining
+\(C^\infty(M)\), vector fields, and \(df\), followed by the Riemannian metric.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{7. Define global geometric objects before local coordinates}
+
+\paragraph{Greg's comment.}
+Functions and vector fields should be introduced globally first and localized
+afterward.
+
+\paragraph{Recommendation: \partialadopt.}
+This is good mathematical exposition, but again should be implemented locally.
+The paper should avoid becoming a textbook-style background section.
+
+\paragraph{Suggested response.}
+We will define \(f\in C^\infty(M)\), \(X\in\mathfrak X(M)\), and \(Xf=df(X)\)
+before writing local coordinate formulas.
+
+\paragraph{Manuscript action.}
+Move coordinate expressions after the global definitions.  Keep coordinate
+details only where they are used in derivations or examples.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{8. Explain \(df\), one-forms, and exterior derivatives only to the extent needed}
+
+\paragraph{Greg's comment.}
+Because the manuscript uses \(df\), one-forms, and exterior derivatives, these
+objects should be introduced in a friendly and complete way.
+
+\paragraph{Recommendation: \adopt.}
+This is low-risk and improves readability.  The explanation should be short.
+
+\paragraph{Suggested response.}
+We will add a concise explanation that \(df_p(v_p)\) is the directional
+derivative of \(f\) at \(p\) along \(v_p\), and that \(df\) is a one-form.
+
+\paragraph{Manuscript action.}
+Add:
+\[
+    df_p(v_p) = v_p[f],
+\]
+and state that \(df\in T_p^*M\) at each \(p\in M\).
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{9. Use \(p\in M\) for manifold points and reserve \(x\) for coordinates}
+
+\paragraph{Greg's comment.}
+Use \(p\in M\) for abstract manifold points.  Reserve \(x\) for Euclidean
+coordinates or local coordinate representations.
+
+\paragraph{Recommendation: \partialadopt.}
+This is a good convention, but applying it globally may require many edits.  I
+recommend using this convention in newly revised explanatory text and in
+sections where ambiguity is highest.  A full global replacement should be done
+only if time permits and can be checked carefully.
+
+\paragraph{Suggested response.}
+We will use \(p\in M\) for abstract manifold points in the revised
+preliminaries and reserve \(x\) for coordinates or Euclidean embeddings where
+the distinction is important.
+
+\paragraph{Manuscript action.}
+Change notation in the preliminaries and intrinsic formulation first.  Avoid
+mechanical search-and-replace across formulas unless carefully verified.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{10. Simplify basis notation}
+
+\paragraph{Greg's comment.}
+The notation for basis and frame elements is too complicated.  Possibilities
+include using \(E_i\) for frame/vector fields and \(\hat e_i\) for Lie-algebra
+basis elements.
+
+\paragraph{Recommendation: \adopt.}
+A notation simplification is helpful and likely safe if done systematically.
+
+\paragraph{Suggested response.}
+We will use \(E_i\) for local orthonormal frames on manifolds and
+\(\hat e_i\) for Lie-algebra basis elements in the matrix Lie-group section.
+We will avoid the heavier notation \(e_i^{\mathcal g}\) unless it is needed to
+avoid ambiguity.
+
+\paragraph{Manuscript action.}
+Adopt:
+\[
+    \{E_1,\ldots,E_n\}
+\]
+for an orthonormal frame, and
+\[
+    \{\hat e_1,\ldots,\hat e_n\}
+\]
+for Lie-algebra basis elements.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{11. Avoid invented notation such as \(d_I(x)\) and \(d_S(x)\)}
+
+\paragraph{Greg's comment.}
+The notation \(d_I(x)\) and \(d_S(x)\) may be unnecessary or nonstandard.
+
+\paragraph{Recommendation: \partialadopt.}
+If these symbols are used only locally, remove them.  If they compactly express
+important repeated terms, they can be retained with clearer definitions.  Since
+the paper is already accepted, the decision should be based on readability, not
+on a desire to eliminate all custom notation.
+
+\paragraph{Suggested response.}
+We will remove these symbols if the corresponding expressions can be written
+directly without loss of clarity.  If retained, we will define them more
+explicitly and explain their role.
+
+\paragraph{Manuscript action.}
+Check all occurrences and decide whether direct formulas are clearer.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{12. Move Christoffel symbols to coordinate-dependent examples}
+
+\paragraph{Greg's comment.}
+Christoffel symbols should not appear before they are needed.  They are mainly
+used in coordinate-dependent examples.
+
+\paragraph{Recommendation: \adopt.}
+This is a good clarity improvement and is likely low-risk.
+
+\paragraph{Suggested response.}
+We will keep the main formulation intrinsic and introduce Christoffel symbols
+only when deriving local coordinate expressions.
+
+\paragraph{Manuscript action.}
+Move Christoffel-symbol definitions or formulas to the coordinate subsection or
+example where they are first used.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{13. Clarify the meaning of \(dx\) on a manifold}
+
+\paragraph{Greg's comment.}
+For an embedded manifold, \(dx\) can be interpreted as an ambient Euclidean
+increment.  For an abstract manifold, this notation is not literal.
+
+\paragraph{Recommendation: \adopt.}
+This is closely related to Item 5 and should be resolved by the test-function
+formulation.
+
+\paragraph{Suggested response.}
+We will clarify that manifold-valued SDE notation is shorthand and that, in the
+embedded case, the differential is written in the ambient Euclidean space while
+the drift and diffusion terms ensure tangency or invariance of the manifold.
+
+\paragraph{Manuscript action.}
+Add one sentence before the abstract SDE and one sentence at the start of the
+embedded-manifold subsection.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{14. Reconsider the expectation formula around equation (12)}
+
+\paragraph{Greg's comment.}
+The formula may be circular if expectation with respect to \(p_t\) is used to
+define an operator that itself defines \(p_t\).  Also, averaging manifold-valued
+states can be problematic because the average may not lie on the manifold.
+
+\paragraph{Recommendation: \adopt.}
+If this formula is still in the manuscript, it should be revised or removed.
+This is not merely stylistic.
+
+\paragraph{Suggested response.}
+We will avoid defining the generator through expectations of manifold-valued
+states.  Instead, we will use the standard generator relation for test
+functions:
+\[
+    \frac{d}{dt}\mathbb E[f(X_t)] =
+    \mathbb E[(\mathcal A f)(X_t)].
+\]
+
+\paragraph{Manuscript action.}
+Replace the questionable expectation formula with a test-function/generator
+identity.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{15. Make the geometric drift terms the central contribution}
+
+\paragraph{Greg's comment.}
+The mean-curvature correction and the related geometric drift interpretations
+are the strongest parts of the paper and should not be hidden.
+
+\paragraph{Recommendation: \adopt.}
+This aligns directly with the TAC request to clarify novelty.  It should be
+foregrounded in the abstract, introduction, and conclusion.
+
+\paragraph{Suggested response.}
+We will emphasize that the contribution is not the definition of Brownian
+motion itself, which is classical, but the unified geometric interpretation of
+the drift terms across intrinsic, embedded, and Lie-group formulations.
+
+\paragraph{Manuscript action.}
+Add or revise a contribution statement:
+\begin{quote}
+The novelty lies in showing how the drift terms required to realize the
+generator \(\frac12\Delta\) acquire explicit geometric interpretations:
+covariant-frame correction in the intrinsic formulation, mean-curvature drift
+in the embedded formulation, and adjoint-trace drift on Lie groups.
+\end{quote}
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{16. Keep the Fokker--Planck equations central}
+
+\paragraph{Greg's comment.}
+The relationship between the geometric SDEs and their Fokker--Planck equations
+should remain central.
+
+\paragraph{Recommendation: \adopt.}
+This supports the TAC control/estimation audience and the official revision
+request.
+
+\paragraph{Suggested response.}
+We will keep the generator and Fokker--Planck equations prominent, especially
+when explaining why the geometric drift terms matter.
+
+\paragraph{Manuscript action.}
+For each setting, explicitly connect:
+\[
+    \text{SDE} \quad \Longrightarrow \quad
+    \mathcal A = \frac12\Delta
+    \quad \Longrightarrow \quad
+    \partial_t \rho = \mathcal A^*\rho.
+\]
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{17. Check the Lie derivative or Lie bracket statement}
+
+\paragraph{Greg's comment.}
+A statement involving the Lie derivative was apparently inaccurate or unclear,
+and Greg modified it while removing a multiple-equality expression.
+
+\paragraph{Recommendation: \adopt.}
+Any local mathematical inaccuracy should be fixed.  This is suitable for a
+minor revision.
+
+\paragraph{Suggested response.}
+We will check the relevant statement and replace it with the correct relation,
+probably using \(Xf=df(X)\) and \([X,Y]\) only where needed.
+
+\paragraph{Manuscript action.}
+Inspect the paragraph containing the Lie derivative and avoid long chains of
+equalities mixing coordinate and intrinsic notation.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{18. Mention the embedded formulation again in the conclusion}
+
+\paragraph{Greg's comment.}
+The embedded-manifold formulation should be mentioned in the conclusion.
+
+\paragraph{Recommendation: \adopt.}
+This is low-risk and helpful, especially because the embedded mean-curvature
+drift is one of the strongest geometric interpretations.
+
+\paragraph{Suggested response.}
+We will add a conclusion sentence emphasizing the embedded formulation and its
+mean-curvature drift interpretation.
+
+\paragraph{Manuscript action.}
+Add:
+\begin{quote}
+For embedded manifolds, the formulation identifies the ambient drift correction
+with the mean-curvature vector, thereby connecting intrinsic Brownian motion
+with practical Euclidean-coordinate simulations.
+\end{quote}
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{19. Add Greg's MBZUAI affiliation}
+
+\paragraph{Greg's comment.}
+Greg asked whether his MBZUAI affiliation could also be added.
+
+\paragraph{Recommendation: \adopt if allowed by format and page limit.}
+This is not a scientific issue, but it is easy to address unless the page limit
+or TAC formatting makes it awkward.
+
+\paragraph{Suggested response.}
+We will add the affiliation if it is compatible with the final TAC formatting.
+
+\paragraph{Manuscript action.}
+Update the author footnote or affiliation block.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{20. Correct the typo on page 5}
+
+\paragraph{Greg's comment.}
+There is a typo on page 5, apparently involving an expression like
+\(\|x\|x\) or a duplicated norm.
+
+\paragraph{Recommendation: \adopt.}
+This should simply be corrected.
+
+\paragraph{Suggested response.}
+We will correct the typo.
+
+\paragraph{Manuscript action.}
+Search page 5 and fix the expression.
+
+\paragraph{My response.}
+[Add response here.]
+
+\subsection*{21. Avoid a major rewrite despite valid comments}
+
+\paragraph{Greg's implicit concern.}
+Several comments suggest a cleaner, more textbook-like reorganization of the
+paper.  While these suggestions are mathematically sensible, implementing all of
+them could substantially change the accepted manuscript.
+
+\paragraph{Recommendation: \adopt as a revision principle.}
+Because the manuscript is already accepted subject to minor revision, we should
+not undertake a full reorganization unless required for correctness.
+
+\paragraph{Suggested response.}
+We will make targeted revisions to improve clarity and correctness, but we will
+avoid extensive restructuring that could introduce new errors or make the
+revision appear broader than requested.
+
+\paragraph{Manuscript action.}
+Use a light-touch revision strategy:
+\begin{enumerate}[label=(\alph*)]
+    \item local clarifying paragraphs;
+    \item local notation simplification;
+    \item corrections of ambiguous equations;
+    \item stronger contribution/relevance statements;
+    \item no global rewrite unless unavoidable.
+\end{enumerate}
+
+\paragraph{My response.}
+[Add response here.]
+
+\section*{Recommended Priority Order}
+
+\begin{tabularx}{\textwidth}{@{}cXc@{}}
+\toprule
+Priority & Issue & Recommendation \\
+\midrule
+1 & Clarify Lie-group scope: matrix Lie groups vs. arbitrary Lie groups & \adopt \\
+2 & Define manifold SDEs through test functions & \adopt \\
+3 & Remove filtration/martingale terminology & \adopt \\
+4 & Replace questionable expectation formula & \adopt \\
+5 & Foreground geometric drift contributions and Fokker--Planck equations & \adopt \\
+6 & Simplify basis notation & \adopt \\
+7 & Explain \(df\), one-forms, and local/global notation & \adopt/\partialadopt \\
+8 & Add embedded-case conclusion sentence & \adopt \\
+9 & Add MBZUAI affiliation and correct typo & \adopt \\
+10 & Full Maurer--Cartan treatment and full preliminaries rewrite & \defer \\
+\bottomrule
+\end{tabularx}
+
+\section*{Proposed Revision Strategy}
+
+For the current TAC minor revision, I recommend the following concrete plan.
+
+\begin{enumerate}
+    \item \textbf{First pass: correctness.}
+    Fix the Lie-group scope, manifold SDE notation, expectation formula, and
+    any local mathematical inaccuracies.
+
+    \item \textbf{Second pass: clarity and reviewer alignment.}
+    Add a concise novelty statement and strengthen the control/estimation
+    relevance.  Keep the Fokker--Planck equations and drift interpretations
+    visible.
+
+    \item \textbf{Third pass: notation cleanup.}
+    Remove unused notation and simplify basis symbols.  Avoid global
+    renaming unless it can be checked thoroughly.
+
+    \item \textbf{Fourth pass: final formatting.}
+    Check page limit, affiliation, typos, and consistency of equation references.
+\end{enumerate}
+
+\section*{Bottom Line}
+
+Greg's strongest comments should be taken seriously, especially those related to
+the mathematical meaning of manifold-valued SDEs, the scope of the Lie-group
+formulation, and the need to foreground the geometric drift terms.  However, the
+paper has already been accepted with minor revision requested.  Therefore, the
+best response is not a full rewrite.  The best response is a targeted revision
+that improves rigor and readability while preserving the structure of the
+accepted manuscript.
+
+\end{document}

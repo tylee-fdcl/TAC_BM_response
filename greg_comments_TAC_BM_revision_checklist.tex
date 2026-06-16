@@ -50,35 +50,7 @@ In particular, the revision should prioritize:
     \item correcting mathematical ambiguity in the manifold and Lie-group SDE notation.
 \end{enumerate}
 
-The recommendations below use four labels:
-\begin{itemize}
-    \item \adopt: implement directly;
-    \item \partialadopt: implement in a limited way;
-    \item \caution: implement only if it does not trigger a major rewrite;
-    \item \defer: do not implement for this TAC revision, or mention only briefly.
-\end{itemize}
-
-\section*{Executive Recommendation}
-
-My overall recommendation is to make the revision \emph{clarity-driven} rather
-than \emph{architecture-driven}.  Greg's comments are mostly well-founded, but
-some of them would lead to a deeper restructuring of the paper.  Since the paper
-is already accepted with minor revision requested, the safest approach is:
-
-\begin{enumerate}
-    \item Correct local mathematical ambiguities, especially around manifold-valued
-    SDEs and Lie-group notation.
-    \item Add concise explanatory text where the paper currently assumes too much
-    background.
-    \item Simplify notation only where it does not require rederiving or renumbering
-    large parts of the manuscript.
-    \item Avoid introducing a full Maurer--Cartan formalism unless the current
-    Lie-group section claims full generality beyond matrix Lie groups.
-    \item Do not substantially reorder the whole preliminaries section unless the
-    existing version is genuinely confusing or incorrect.
-\end{enumerate}
-
-\section*{Consolidated Comments and Recommended Actions}
+\section*{Consolidated Comments}
 
 \subsection*{1. Clarify whether the Lie-group formulation is for matrix Lie groups or arbitrary Lie groups}
 
@@ -89,69 +61,11 @@ cover arbitrary Lie groups, then the correct intrinsic object is the
 Maurer--Cartan form and left translation.  Otherwise, the paper should explicitly
 state that the Lie-group construction is restricted to matrix Lie groups.
 
-\paragraph{Recommendation: \adopt.}
-This is a substantive correctness issue, and it should be addressed.  However,
-because the paper is already accepted with minor revision, I recommend the
-least disruptive fix: explicitly state that the Lie-group section is formulated
-for matrix Lie groups, which covers the intended engineering examples such as
-\(SO(3)\), \(SE(3)\), and related matrix groups.
+\paragraph{Response.}
 
-\paragraph{Suggested response.}
 We will clarify that the Lie-group formulation is stated for matrix Lie groups.
-This avoids overclaiming and makes the notation \(g\hat e_i\) mathematically
-unambiguous.  We may add a short remark that a fully intrinsic version can be
-written using the Maurer--Cartan form, but we will not expand this into a new
-subsection unless necessary.
-
-\paragraph{Manuscript action.}
-Add a sentence near the beginning of the Lie-group subsection:
-\begin{quote}
-In this subsection, we restrict attention to matrix Lie groups, which include
-the Lie groups most commonly used in mechanics, robotics, and estimation.  This
-allows Lie-algebra elements to be represented as matrices and permits the
-standard notation \(g^{-1}dg\) and \(g\xi\).
-\end{quote}
-
-\paragraph{My response.}
-[Add response here.]
-
-\subsection*{2. Introduce Maurer--Cartan forms if retaining full Lie-group generality}
-
-\paragraph{Greg's comment.}
-For a general Lie group, \(g^{-1}dg\) should be interpreted as the left
-Maurer--Cartan form
-\[
-    \omega_G(v_g) = (L_{g^{-1}})_* v_g \in \mathfrak g.
-\]
-The reconstruction equation is
-\[
-    dg = (L_g)_*\xi,
-\]
-which reduces to \(dg=g\xi\) for matrix Lie groups.
-
-\paragraph{Recommendation: \partialadopt.}
-The mathematical point is correct, but adding a full Maurer--Cartan formulation
-may be too much for a minor revision.  The best compromise is to add a brief
-remark or footnote acknowledging the intrinsic interpretation, while keeping the
-main text restricted to matrix Lie groups.
-
-\paragraph{Suggested response.}
-We agree that the fully intrinsic formulation uses the Maurer--Cartan form.
-For the present TAC revision, we will avoid expanding the scope of the paper and
-will instead restrict the displayed Lie-group SDEs to matrix Lie groups.  We
-will add a short remark explaining how \(g^{-1}dg\) should be interpreted
-intrinsically.
-
-\paragraph{Manuscript action.}
-Possible footnote:
-\begin{quote}
-For a general Lie group, the expression \(g^{-1}dg\) should be replaced by the
-left Maurer--Cartan form \(\omega_G(dg)\).  The matrix notation used here is
-therefore a concrete realization of the intrinsic left-trivialized velocity.
-\end{quote}
-
-\paragraph{My response.}
-[Add response here.]
+This avoids overclaiming and makes the notation \(g\hat e_i\) mathematically unambiguous.  
+We may add a short remark that a fully intrinsic version can be written using the Maurer--Cartan form, but we will not expand this into a new subsection unless necessary.
 
 \subsection*{3. Reduce excessive notation and long chains of equalities}
 
